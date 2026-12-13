@@ -19,19 +19,17 @@ void stonePaperScissors()
 	int score = 0;
     int user;
     
-    int highscoreG1 = 0;
-    
-    ifstream file("G1HighScore.txt");
-        
-    file >> highscoreG1;
-        
-    file.close();
-        
- 
+	int highscoreG1 = 0;
+
+	ifstream file("G1HighScore.txt");
+
+	file >> highscoreG1; // reading highscore from file
+
+	file.close();
 
     do
     {
-        int cpu = (rand() % 3 + 1);
+        int cpu = (rand() % 3 + 1);//use time as seed to generate somewhat random number
 
         cout << endl;
         cout << "CPU Has Made The Choice!!!" << endl << endl;
@@ -44,6 +42,19 @@ void stonePaperScissors()
         {
             cout << "Enter Your Choice: ";
             cin >> user;
+            
+            //cleaning input buffer when input is failing
+            if (cin.fail())
+			{
+				cout << "------------------------------" << endl;
+    			cout << "Invalid Input! Enter a Number." << endl;
+    			cout << "------------------------------" << endl;
+
+	    		cin.clear();
+   	 			cin.ignore(10000, '\n');
+
+   	 			continue;
+			}
             cout << endl;
 
             if (user == 4)
@@ -53,19 +64,21 @@ void stonePaperScissors()
                 return;
             }
 
+			//printing error message for user
             if (user != 1 && user != 2 && user != 3)
             {
                 cout << "Invalid Choice!\n";
             }
 
-        } while (user != 1 && user != 2 && user != 3 && user != 4);
+        } while (user != 1 && user != 2 && user != 3 && user != 4);//take input until valid value
 
-        if (cpu == 1)
+		//Game Logic
+        if (cpu == 1)//for computer choice
         {
             cout << "CPU Selected:	 Stone!";
             cout << endl ;
 
-            switch (user)
+            switch (user)//for user choice
             {
                 case 1:
                     cout << "You Selected:	 Stone!" << endl;
@@ -91,12 +104,12 @@ void stonePaperScissors()
             }
         }
 
-        if (cpu == 2)
+        if (cpu == 2)//for computer choice
         {
             cout << "CPU Selected:	 Paper!";
             cout << endl;
 
-            switch (user)
+            switch (user)//for user choice
             {
                 case 1:
                     cout << "You Selected:	 Stone!" << endl;
@@ -123,12 +136,12 @@ void stonePaperScissors()
             }
         }
 
-        if (cpu == 3)
+        if (cpu == 3)//for computer choice
         {
             cout << "CPU Selected:	 Scissors!";
             cout << endl;
 
-            switch (user)
+            switch (user)//for user choice
             {
                 case 1:
                     cout << "You Selected:	 Stone!" << endl;
@@ -156,27 +169,27 @@ void stonePaperScissors()
         }
         
         
-        
+        //printing score
         cout << endl;
         cout << "Your Score: " << score << endl;
-        if(score <= highscoreG1 )
+        if(score <= highscoreG1 )//if score is less than highscore then just print highscore from file
 		{
         	cout << "Current High Score: " << highscoreG1 << endl;
         	cout << "--------------------------" << endl;
 		}
         	
         
-        if(score > highscoreG1)
+        if(score > highscoreG1)//if score is now greater than highscore from file , print score as highscore
         {
         	ofstream file1("G1HighScore.txt");
-        	file1 << score;
+        	file1 << score; // output that score in file
         	cout << "Current High Score: " << score << endl;
         	cout << "--------------------------" << endl;
         	
         	file1.close();
-        	highscoreG1 = score;
+        	highscoreG1 = score; // highscore is now score
 		}
-    } while (user != 4);
+    } while (user != 4); // infinite loop unitl user press 4 for main menu
 }
 
 
@@ -198,20 +211,21 @@ void ticTacToe()
     
     ifstream file5("G2HighScore.txt");
         
-    file5 >> highscoreG2;
+    file5 >> highscoreG2; //reading highscore from file
         
     file5.close();
         
 	char choice;
 	char box;
-	int r, c;
+	int r, c; //tracking rows and columns
 
 	do
 	{
+		//character array so thay we can print X O
 		char board[3][3] = {
-			{'a', 'b', 'c'},
-			{'d', 'e', 'f'},
-			{'g', 'h', 'i'}
+			{'1', '2', '3'},
+			{'4', '5', '6'},
+			{'7', '8', '9'}
 		};
 
 		const char playerX = 'X';
@@ -219,7 +233,7 @@ void ticTacToe()
 		char currentPlayer = playerX;
 		char winner = ' ';
 
-		for (int i = 0; i <= 9; i++)
+		for (int i = 0; i <= 9; i++)//i want it to print a full table when tied after getting last input that is why <= 9 is the condition
 		{
 			cout << "-------------------" << endl;
 			cout << "   |   |   " << endl;
@@ -232,13 +246,14 @@ void ticTacToe()
 			cout << " " << board[2][0] << " | " << board[2][1] << " | " << board[2][2] << endl;
 			cout << "   |   |   " << endl;
 			cout << "-------------------" << endl;
-
-			if (winner != ' ')
+			
+			//i want to print the final winning move so check after weather we have winner or not
+			if (winner != ' ') // if winner is not empty ,it is either X or O so break the loop // we got our winner
 			{
 				break;
 			}
 
-			if (i < 9)
+			if (i < 9) //this is < 9 because i dont want to again get input from user when table is shown last time in situation of draw , it dont work when every tile is taken
 			{
 				bool valid;
 
@@ -250,66 +265,65 @@ void ticTacToe()
 					cout << "Enter Your Box: ";
 					cin >> box;
 
-					box = toupper(box);
-
-					if (box < 'A' || box > 'I')
+					if (box < '1' || box > '9')//validation so user dont put wrong tile numebr
 					{
 						cout << "Invalid Choice!" << endl;
 						valid = false;
 					}
-					else
+					else //user has input valid tile number
 					{
-						switch (box)
+						switch (box)//deciding tile in array according to user input
 						{
-							case 'A':
+							case '1':
 								r = 0;
 								c = 0;
 								break;
-							case 'B':
+							case '2':
 								r = 0;
 								c = 1;
 								break;
-							case 'C':
+							case '3':
 								r = 0;
 								c = 2;
 								break;
-							case 'D':
+							case '4':
 								r = 1;
 								c = 0;
 								break;
-							case 'E':
+							case '5':
 								r = 1;
 								c = 1;
 								break;
-							case 'F':
+							case '6':
 								r = 1;
 								c = 2;
 								break;
-							case 'G':
+							case '7':
 								r = 2;
 								c = 0;
 								break;
-							case 'H':
+							case '8':
 								r = 2;
 								c = 1;
 								break;
-							case 'I':
+							case '9':
 								r = 2;
 								c = 2;
 								break;
 						}
 
-						if (board[r][c] == 'X' || board[r][c] == 'O')
+						if (board[r][c] == 'X' || board[r][c] == 'O')//check if tile is occupied
 						{
 							cout << "BOX Already Occupied!" << endl;
 							valid = false;
 						}
 					}
 
-				} while (!valid);
+				} while (!valid);//if either of bool valid become false then !valid will be true, resulting in re entring the value again
 
-				board[r][c] = currentPlayer;
+				board[r][c] = currentPlayer;//if every thing went will we will print X or Y in valid tile
 
+				//switching turn b/w both players
 				if (currentPlayer == playerX)
 				{
 					currentPlayer = playerO;
@@ -320,24 +334,25 @@ void ticTacToe()
 				}
 
 				//winning conditions
-				for (int r = 0; r < 3; r++)
+				for (int r = 0; r < 3; r++) // check if row got same character
 				{
 					if (board[r][0] == board[r][1] && board[r][1] == board[r][2])
 					{
-						winner = board[r][0];
+						winner = board[r][0];//winner is that character X or O
 						break;
 					}
 				}
 
-				for (int c = 0; c < 3; c++)
+				for (int c = 0; c < 3; c++) // check if column got same character
 				{
 					if (board[0][c] == board[1][c] && board[1][c] == board[2][c])
 					{
-						winner = board[0][c];
+						winner = board[0][c];//winner is that character X or O
 						break;
 					}
 				}
-
+				
+				//for diagonals
 				if (board[0][0] == board[1][1] && board[1][1] == board[2][2])
 				{
 					winner = board[0][0];
@@ -349,7 +364,7 @@ void ticTacToe()
 			}
 		}
 
-		if (winner != ' ')
+		if (winner != ' ')//means winner is X or O
 		{
 			cout << "Player " << winner << " is the winner!" << endl;
 		}
@@ -358,16 +373,18 @@ void ticTacToe()
 			cout << "TIE!" << endl;
 		}
 		
+		
+		//score system
 		if (winner == 'X')
 		{
 			scoreX++;
-			scoreO = 0;
+			scoreO = 0;//reset opponent score
 		}
 		
 		else if(winner == 'O')
 		{
 			scoreO++;
-			scoreX = 0;
+			scoreX = 0;//reset opponent scoress
 		}
 		
 		else
@@ -375,6 +392,8 @@ void ticTacToe()
 			cout << "No Change In Score!" << endl;
 		}	
 		
+		
+		//checking who has the highest score
 		if(scoreX > scoreO)
 		{
 			max = scoreX;
@@ -385,17 +404,19 @@ void ticTacToe()
 			max = scoreO;
 		}
 		
-	    if(max > highscoreG2)
+		//check that higher score if greater then stored high score
+	    if(max > highscoreG2)//if yes then this is new high score
         {
         	ofstream file6("G2HighScore.txt");
-        	file6 << max;
-        	cout << "Current High Score: " << max << endl;
+        	file6 << max;//output max in file
+        	cout << "Current High Score: " << max << endl;//max is the high score
         	cout << "--------------------------" << endl;
-        	highscoreG2 = max;
+        	highscoreG2 = max;//highscore is now max
         	file6.close();
         	
 		}
 		cout << endl;
+		//showing score record
 		cout << "-----------------------" << endl;
 		cout << "Player X Score: " << scoreX << endl;
 		cout << "Player O Score: " << scoreO << endl;
@@ -412,19 +433,18 @@ void ticTacToe()
 
 			if (choice != 'n' && choice != 'N' && choice != 'y' && choice != 'Y')
 			{
-				cout << "Invalid Choice!" << endl;
+				cout << "Invalid Choice!" << endl;//message for user if he put invalid input
 			}
 
-		} while (choice != 'n' && choice != 'N' && choice != 'y' && choice != 'Y');
+		} while (choice != 'n' && choice != 'N' && choice != 'y' && choice != 'Y');//ask user until he input valid answer
 
-	} while (choice != 'y' && choice != 'Y');
+	} while (choice != 'y' && choice != 'Y');//work until  user dont say quit : yes.
 }
 
 void numberGuessing()
 {
 	int user;
 	char choice;
-	bool won;
 	int level;
 	int score;
 	int highScoreG3 = 0;
@@ -440,14 +460,14 @@ void numberGuessing()
 )";
 	
 	ifstream file3("NGGHighScore.txt");
-	file3 >> highScoreG3;
+	file3 >> highScoreG3;//read highscore stored in file
 	file3.close();
 
-	score = 0;
+	score = 0;//score will be zero in start of game
 	
 	do
 	{
-		do
+		do//choosing difficulty
 		{
 			cout << "Choose Level: " << endl;
 			cout << "1::::::Easy	(Number Range: 1 to 20, Max Tries: 5)" << endl;
@@ -456,17 +476,28 @@ void numberGuessing()
 		
 			cout << "Your Selection: " ;
 			cin >> level;
+			if (cin.fail())//cleaning input buffer when input is failing
+			{
+				cout << "------------------------------" << endl;
+    			cout << "Invalid Input! Enter a Number." << endl;
+    			cout << "------------------------------" << endl;
+
+	    		cin.clear();
+   	 			cin.ignore(10000, '\n');
+
+   	 			continue;
+			}
 		
 			cout << endl;
 			if(level != 1 && level != 2 && level != 3)
 			{
-				cout << "Invalid Level Selection!" << endl;
+				cout << "Invalid Level Selection!" << endl;//message for user
 			}
-		}while(level != 1 && level != 2 && level != 3);
+		}while(level != 1 && level != 2 && level != 3);//will iterate until user input valid answer
 	
 	
 		
-		
+		//configure program according to difficulty level
 		int maxtries;
 		int range;
 		if(level == 1)
@@ -497,26 +528,41 @@ void numberGuessing()
 
 	
 	
-		won = false;
-		int randomNumber = rand() % range + 1;
+		int randomNumber = rand() % range + 1;//use time as seed to generate somewhat random number
 		cout << "Random Number Is Generated Successfully" << endl;
 		
 	
 		int currenttry = 1;
-		while(currenttry <= maxtries)
+		while(currenttry <= maxtries)//iterate until user have 0 tries left
 		{
 		
 			cout << "Enter Your Guess: " ;
 			cin >> user;
-			if(user == randomNumber)
+			if (cin.fail())//cleaning input buffer when input is failing
+			{
+				cout << "------------------------------" << endl;
+    			cout << "Invalid Input! Enter a Number." << endl;
+    			cout << "------------------------------" << endl;
+
+	    		cin.clear();
+   	 			cin.ignore(10000, '\n');
+
+   	 			continue;//restart the loop
+			}
+			if (user < 1 || user > range)//validation for range 
+			{
+   				cout << "Invalid Guess! Enter a number within the range." << endl;
+    			continue;//restart the loop
+			}
+
+			if(user == randomNumber)//player has guessed the number
 			{
 				cout << endl;
 				cout << "--------------------------" << endl;
 				cout << "Congratulations! You Guessed The Number.\nIt was " << randomNumber <<"." << endl;
 				cout << "--------------------------" << endl << endl;
-				won = true;
 				score++;
-				break;
+				break;//break the loop
 			}
 		
 			else if (user > randomNumber)
@@ -534,20 +580,20 @@ void numberGuessing()
 			currenttry ++;
 		}
 		
-			if( currenttry > maxtries && won == false)
+			if( currenttry > maxtries)//if previous loop is break when player has guessed the number this will be false cause currenttry never increment
 			{
 				cout << endl;
 				cout << "--------------------------" << endl;
 				cout << "YOU LOST! You Didn't Gussed The Number.\nIt was " << randomNumber <<"." << endl;
 				cout << "Don't Be Disappointed. Try Again and WIN!"<< endl;
 				cout << "--------------------------" << endl << endl;
-				score = 0;
+				score = 0;//reset score on lose
 			}
 			
 			
 			
 		
-			if(score > highScoreG3)
+			if(score > highScoreG3)//score is greater than highscore from file then new highscore is the scores
 			{
 				ofstream file4("NGGHighScore.txt");
 				file4 << score;
@@ -555,7 +601,7 @@ void numberGuessing()
 				file4.close();
 			}
 			
-		
+			//showing results
 			cout << "--------------------------" << endl;
 			cout << "Score: " << score << endl;
 			cout << "Current High Score: " << highScoreG3 << endl; 
@@ -574,12 +620,12 @@ void numberGuessing()
 			cout << endl;
 			if(choice != 'n' && choice != 'N' && choice != 'y' && choice != 'Y')
 			{
-				cout << "Invalid Choice!" << endl;
+				cout << "Invalid Choice!" << endl;//message for user
 			}
-		}while(choice != 'n' && choice != 'N' && choice != 'y' && choice != 'Y');
+		}while(choice != 'n' && choice != 'N' && choice != 'y' && choice != 'Y');//work until gets valid iput
 		
 			
-	}while(choice != 'y' && choice != 'Y' );	
+	}while(choice != 'y' && choice != 'Y' );//replay if answer is not Yes on Quit?	
 	
 	
 
@@ -590,10 +636,10 @@ int main()
 {
     int game;
     
-    srand(time(NULL));
+    srand(time(NULL));//seed for random it uses time
 
 
-    while (true)
+    while (true)//every time games return to main this loop will iterate again
     {
         cout << R"(
          __  __ _   _ _   _____ ___      ____   _    __  __ _____
@@ -612,27 +658,41 @@ int main()
 
         cout << "What Game Do You Want to Play?\nChoice: ";
         cin >> game;
+        
+        //clear buffer on invalid input
+        if (cin.fail())
+		{
+			cout << "------------------------------" << endl;
+    		cout << "Invalid Input! Enter a Number." << endl;
+    		cout << "------------------------------" << endl;
+
+	    	cin.clear();
+   	 		cin.ignore(10000, '\n');
+
+   	 		continue;//try again
+		}
 
         if (game == 1)
         {
-            stonePaperScissors();
+            stonePaperScissors();//call stone paper scissors game function
         }
         else if (game == 2)
         {
-            ticTacToe();
+            ticTacToe();// call tic tac toe game function
         }
         else if (game == 3)
         {
-            numberGuessing();
+            numberGuessing();// call number guessing game function
         }
         else if (game == 4)
         {
             cout << "Thanks for playing!" << endl;
-            break;
+            break;//break if user press 4 (he want to quit)
         }
         else
         {
-            cout << "Invalid Choice!" << endl;
+            cout << "Invalid Choice!" << endl;//if no value match 
         }
+        //loop will iterate again
     }
 }
